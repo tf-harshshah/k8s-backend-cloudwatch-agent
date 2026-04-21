@@ -1,0 +1,19 @@
+# App image
+# Local testing:  repository: backend, pullPolicy: Never
+# Production:     repository: <your-dockerhub-username>/backend, pullPolicy: IfNotPresent
+image:
+  repository: backend
+  tag: latest
+  pullPolicy: Never
+
+# AWS / CloudWatch
+aws:
+  region: eu-west-1
+  accessKeyId: ""
+  secretAccessKey: ""
+  logGroup: /app/backend
+  logStream: backend
+
+# Log rotation — keep N rotated files, rotate hourly
+logRotate:
+  keepFiles: 7
