@@ -8,11 +8,11 @@ A minimal Kubernetes setup that runs a NestJS app and ships its logs to AWS Clou
 ┌─────────────────────────────────────────────────────┐
 │                      Pod                            │
 │                                                     │
-│  ┌─────────────┐   stdout+stderr                   │
+│  ┌─────────────┐   stdout+stderr                    │
 │  │  NestJS app │ ──────────────► /var/log/app/      │
 │  │  (port 3000)│   tee to file     app.log          │
 │  └─────────────┘                   │                │
-│                                    │ reads           │
+│                                    │ reads          │
 │  ┌──────────────────┐              ▼                │
 │  │ CloudWatch agent │◄─────────────────────         │
 │  │   (sidecar)      │ ships to CloudWatch           │
