@@ -27,7 +27,7 @@ spec:
         - name: app
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
-          command: ["sh", "-c", "npx ts-node src/main.ts 2>&1 | tee /var/log/app/app.log"]
+          command: ["sh", "-c", "npm run prod 2>&1 | tee /var/log/app/app.log"]
           env:
             - name: NO_COLOR
               value: "1"
